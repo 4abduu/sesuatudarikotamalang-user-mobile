@@ -84,7 +84,7 @@ class _CategoryFilterChipsState extends State<CategoryFilterChips> {
     }
 
     return SizedBox(
-      height: 48,
+      height: MediaQuery.textScalerOf(context).scale(13 * 1.5) + 14 + 2 + 6,
       child: Scrollbar(
         controller: _scrollController,
         thumbVisibility: true,

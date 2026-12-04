@@ -186,8 +186,9 @@ class _CreatorReportDetailScreenState extends State<CreatorReportDetailScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        Text(label, style: AppTextStyles.bodyMuted),
-        Text(value, style: emphasize ? AppTextStyles.price : AppTextStyles.label),
+        Expanded(child: Text(label, style: AppTextStyles.bodyMuted)),
+        const SizedBox(width: 8),
+        Flexible(child: Text(value, style: emphasize ? AppTextStyles.price : AppTextStyles.label, textAlign: TextAlign.end)),
       ]),
     );
   }

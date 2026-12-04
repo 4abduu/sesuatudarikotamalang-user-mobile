@@ -147,13 +147,13 @@ class SectionCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
+              Expanded(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (eyebrow != null) Text(eyebrow!.toUpperCase(), style: AppTextStyles.eyebrow),
                   Text(title, style: AppTextStyles.h3),
                 ],
-              ),
+              )),
               if (trailing != null) trailing!,
             ],
           ),

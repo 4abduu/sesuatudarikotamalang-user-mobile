@@ -7,7 +7,6 @@ import '../routing/route_names.dart';
 import '../routing/back_navigation.dart';
 import '../../features/auth/viewmodel/auth_view_model.dart';
 import '../../data/repositories/cart_repository.dart';
-import '../../features/auth/view/widgets/auth_gate_bottom_sheet.dart';
 
 /// Brand-flavored AppBar used by AppScaffold on every screen.
 ///
@@ -95,7 +94,7 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            InkWell(
+            Flexible(child: InkWell(
               onTap: () => context.go(RouteNames.home),
               borderRadius: BorderRadius.circular(10),
             child: Semantics(
@@ -143,12 +142,14 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
               if (title == null) ...[
                 const SizedBox(width: 8),
                 // Teks brand tampil penuh di halaman utama / saat tanpa judul.
-                Column(
+                Flexible(child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       'Sesuatu',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.baloo2(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -158,6 +159,8 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ),
                     Text(
                       'DariKota Malang',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.baloo2(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
@@ -166,12 +169,12 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
                   ],
-                ),
+                )),
               ],
                 ],
               ),
             ),
-            ),
+            )),
             if (title != null) ...[
                 const SizedBox(width: 8),
                 Text(
@@ -182,14 +185,18 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: Text(
-                    title!,
-                    style: GoogleFonts.baloo2(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.foreground,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      title!,
+                      maxLines: 1,
+                      style: GoogleFonts.baloo2(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.foreground,
+                      ),
                     ),
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -209,24 +216,31 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: () => context.push(RouteNames.pencarian),
             ),
           if (showCartAction)
-            Consumer<CartRepository>(builder: (context, cart, _) => IconButton(
-            tooltip: 'Keranjang',
-            icon: Badge(
-              isLabelVisible: cart.lineCount > 0,
-              label: Text(cart.lineCount > 10 ? '10+' : '${cart.lineCount}'),
-              child: const Icon(Icons.shopping_cart_outlined, size: 20),
+            Consumer<AuthViewModel>(
+              builder: (context, auth, _) {
+                if (!auth.isAuthenticated) return const SizedBox.shrink();
+                return Consumer<CartRepository>(
+                  builder: (context, cart, _) => IconButton(
+                    tooltip: 'Keranjang',
+                    icon: Badge(
+                      isLabelVisible: cart.lineCount > 0,
+                      label: Text(cart.lineCount > 10 ? '10+' : '${cart.lineCount}'),
+                      child: const Icon(Icons.shopping_cart_outlined, size: 20),
+                    ),
+                    onPressed: () async {
+                      await context.push(RouteNames.cart);
+                    },
+                  ),
+                );
+              },
             ),
-            onPressed: () async {
-              if (!context.read<AuthViewModel>().isAuthenticated) {
-                showAuthGateSheet(context, next: RouteNames.cart, contextLabel: 'membuka keranjang');
-                return;
-              }
-              await context.push(RouteNames.cart);
-            },
-            )),
           Consumer<AuthViewModel>(
             builder: (context, auth, _) {
-              if (auth.isAuthenticated) {
+              final path = GoRouterState.of(context).uri.path;
+              final isAuthPath = path == RouteNames.login ||
+                  path == RouteNames.register ||
+                  path.startsWith('/lupa-password');
+              if (auth.isAuthenticated || isAuthPath) {
                 return const SizedBox.shrink();
               }
               return IconButton(

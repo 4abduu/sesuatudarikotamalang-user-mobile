@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/constants/app_dimens.dart';
 import 'core/routing/app_router.dart';
 import 'core/di/app_dependencies.dart';
 import 'features/auth/viewmodel/auth_view_model.dart';
@@ -83,15 +84,25 @@ class _SesuatuAppState extends State<SesuatuApp> with WidgetsBindingObserver {
       scrollBehavior: const AppScrollBehavior(),
       routerConfig: _router!,
       builder: (context, child) {
+        final media = MediaQuery.of(context);
+        final scaler = media.textScaler.clamp(
+          minScaleFactor: AppDimens.minTextScale,
+          maxScaleFactor: AppDimens.maxTextScale,
+        );
+        final Widget content;
         if (!_initialized) {
-          return const Scaffold(
+          content = const Scaffold(
               body: Center(child: CircularProgressIndicator()));
+        } else {
+          final config = context.watch<AppConfigViewModel>();
+          content = config.updateRequired
+              ? AppUpdateScreen(config: config)
+              : (child ?? const SizedBox());
         }
-        final config = context.watch<AppConfigViewModel>();
-        if (config.updateRequired) {
-          return AppUpdateScreen(config: config);
-        }
-        return child ?? const SizedBox();
+        return MediaQuery(
+          data: media.copyWith(textScaler: scaler),
+          child: content,
+        );
       },
     );
   }

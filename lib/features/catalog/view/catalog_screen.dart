@@ -1,3 +1,4 @@
+import '../../../core/utils/product_grid.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -139,19 +140,26 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           'Menampilkan $total produk',
                           style: AppTextStyles.caption,
                         ),
-                        Row(
-                          children: [
-                            Text('Urut: ', style: AppTextStyles.caption),
-                            SortDropdown(
-                              value: _sort,
-                              onChanged: (v) {
-                                if (v != null) {
-                                  setState(() => _sort = v);
-                                  _fetchCurrentCatalog(reset: true);
-                                }
-                              },
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerRight,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text('Urut: ', style: AppTextStyles.caption),
+                                SortDropdown(
+                                  value: _sort,
+                                  onChanged: (v) {
+                                    if (v != null) {
+                                      setState(() => _sort = v);
+                                      _fetchCurrentCatalog(reset: true);
+                                    }
+                                  },
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       ],
                     ),
@@ -184,12 +192,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 sliver: SliverGrid(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
-                    childAspectRatio: 0.6,
-                  ),
+                  gridDelegate: productGridDelegate(context),
                   delegate: SliverChildBuilderDelegate(
                     (context, i) {
                       final product = catalogList[i];

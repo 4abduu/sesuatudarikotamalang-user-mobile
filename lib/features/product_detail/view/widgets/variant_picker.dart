@@ -36,9 +36,10 @@ class VariantPicker extends StatelessWidget {
         if (showHeader) Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Pilih Varian', style: AppTextStyles.h3),
-            Text(
+            Expanded(child: Text('Pilih Varian', style: AppTextStyles.h3)),
+            Flexible(child: Text(
               stockLabel,
+              textAlign: TextAlign.end,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -46,7 +47,7 @@ class VariantPicker extends StatelessWidget {
                     ? AppColors.destructive
                     : (isLimited ? AppColors.mustard : AppColors.muted),
               ),
-            ),
+            )),
           ],
         ),
         if (showHeader) const SizedBox(height: 12),
@@ -59,8 +60,9 @@ class VariantPicker extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(opt.name, style: AppTextStyles.label),
-                  Text(provider.selected[i] ?? 'Pilih dulu', style: AppTextStyles.caption),
+                  Expanded(child: Text(opt.name, style: AppTextStyles.label)),
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(provider.selected[i] ?? 'Pilih dulu', style: AppTextStyles.caption, textAlign: TextAlign.end)),
                 ],
               ),
               const SizedBox(height: 6),

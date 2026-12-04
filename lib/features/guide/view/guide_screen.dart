@@ -17,6 +17,13 @@ class _GuideScreenState extends State<GuideScreen> {
   final _roleKey = GlobalKey();
   final _firstTopicKey = GlobalKey();
   final _tourKey = GlobalKey();
+  FeatureTourHandle? _tour;
+
+  @override
+  void dispose() {
+    _tour?.close();
+    super.dispose();
+  }
 
   static const _buyerTopics = <_GuideTopic>[
     _GuideTopic('Memulai aplikasi', 'Akun dan akses dasar', 'Buat akun agar pesanan, pembayaran, dan ulasan tersimpan.', ['Buka Akun lalu pilih Daftar jika belum memiliki akun.', 'Login memakai email dan password, atau gunakan Google.', 'Jika lupa password, buka Lupa Password dan ikuti OTP dari email.']),
@@ -71,11 +78,14 @@ class _GuideScreenState extends State<GuideScreen> {
             width: double.infinity,
             child: OutlinedButton.icon(
               key: _tourKey,
-              onPressed: () => showFeatureTour(context, [
+              onPressed: () {
+                _tour?.close();
+                _tour = showFeatureTour(context, [
                 FeatureTourStep(target: _roleKey, title: 'Pilih peran', description: 'Pilih Pengguna atau Kreator agar panduan yang tampil sesuai kebutuhanmu.'),
                 FeatureTourStep(target: _firstTopicKey, title: 'Buka topik', description: 'Tekan salah satu topik untuk melihat langkah penggunaan fitur secara bertahap.'),
                 FeatureTourStep(target: _tourKey, title: 'Ulangi kapan saja', description: 'Tur ini bisa dibuka lagi dari halaman Panduan Penggunaan.'),
-              ]),
+              ]);
+              },
               icon: const Icon(Icons.tour_outlined),
               label: const Text('Mulai tur singkat'),
             ),

@@ -97,31 +97,56 @@ class HeroSection extends StatelessWidget {
                         builder: (context, reviewsProv, _) {
                           final rating = reviewsProv.storeRating > 0 ? reviewsProv.storeRating : 4.4;
                           final total = reviewsProv.storeReviewTotal > 0 ? reviewsProv.storeReviewTotal : 191;
-                          return Row(children: [
-                            RatingStars(value: rating, size: 12),
-                            const SizedBox(width: 6),
-                            Text(rating.toStringAsFixed(1),
-                                style: GoogleFonts.poppins(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.primary)),
-                            const SizedBox(width: 6),
-                            Text('($total ulasan)',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 11,
-                                    color:
-                                        AppColors.primary.withValues(alpha: 0.8))),
-                            const Spacer(),
-                            const SizedBox(width: 6),
-                            const Icon(Icons.location_on_outlined,
-                                size: 16, color: AppColors.primary),
-                            const SizedBox(width: 6),
-                            Text('Kayutangan',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 11,
-                                    color:
-                                        AppColors.primary.withValues(alpha: 0.8))),
-                          ]);
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Flexible(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      RatingStars(value: rating, size: 12),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        rating.toStringAsFixed(1),
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.primary,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        '($total ulasan)',
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 11,
+                                          color: AppColors.primary.withValues(alpha: 0.8),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.location_on_outlined,
+                                      size: 16, color: AppColors.primary),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    'Kayutangan',
+                                    style: GoogleFonts.poppins(
+                                      fontSize: 11,
+                                      color: AppColors.primary.withValues(alpha: 0.8),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          );
                         },
                       ),
                     ]))),

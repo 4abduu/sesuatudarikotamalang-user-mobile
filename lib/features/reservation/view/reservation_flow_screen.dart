@@ -160,7 +160,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
             const SizedBox(height: 20),
             ElevatedButton(onPressed: canContinue ? () => setState(() { step = 1; error = null; }) : null, child: const Text('Lanjut ke Pembayaran')),
           ] else ...[
-            Row(children: [IconButton(onPressed: loading ? null : () => setState(() => step = 0), icon: const Icon(Icons.arrow_back)), Text('Pilih Pembayaran', style: AppTextStyles.h3)]),
+            Row(children: [IconButton(onPressed: loading ? null : () => setState(() => step = 0), icon: const Icon(Icons.arrow_back)), Expanded(child: Text('Pilih Pembayaran', style: AppTextStyles.h3))]),
             const SizedBox(height: 8),
             Text('Pickup: ${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')} · ${slot ?? '-'}', style: AppTextStyles.caption),
             const SizedBox(height: 12),

@@ -43,7 +43,7 @@ class PickupLocationCard extends StatelessWidget {
             children: [
               const Icon(Icons.access_time, size: 16, color: AppColors.primary),
               const SizedBox(width: 8),
-              Text('Buka Senin–Sabtu, 10.00–21.00 WIB', style: AppTextStyles.body),
+              Expanded(child: Text('Buka Senin–Sabtu, 10.00–21.00 WIB', style: AppTextStyles.body)),
             ],
           ),
         ],

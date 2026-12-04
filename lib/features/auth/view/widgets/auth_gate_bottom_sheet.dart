@@ -9,7 +9,7 @@ void showAuthGateSheet(BuildContext context, {String? next, String? contextLabel
     context: context,
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-    builder: (_) => Padding(
+    builder: (_) => SafeArea(child: SingleChildScrollView(child: Padding(
       // Kartu modal TSX: p-6, jarak antar blok 16 (space-y-4), teks center.
       padding: const EdgeInsets.all(24),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -38,6 +38,6 @@ void showAuthGateSheet(BuildContext context, {String? next, String? contextLabel
         )),
         const SizedBox(height: 8),
       ]),
-    ),
+    ))),
   );
 }

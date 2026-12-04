@@ -114,9 +114,11 @@ class _AccountOrdersScreenState extends State<AccountOrdersScreen> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(o.orderNumber, style: AppTextStyles.h3),
-                                    Row(
-                                      mainAxisSize: MainAxisSize.min,
+                                    Expanded(child: Text(o.orderNumber, style: AppTextStyles.h3)),
+                                    const SizedBox(width: 8),
+                                    Flexible(child: Wrap(
+                                      alignment: WrapAlignment.end,
+                                      runSpacing: 4,
                                       children: [
                                         if (o.refundStatus == 'menunggu') ...[
                                           Container(
@@ -141,7 +143,7 @@ class _AccountOrdersScreenState extends State<AccountOrdersScreen> {
                                         ],
                                         _StatusBadge(status: status),
                                       ],
-                                    ),
+                                    )),
                                   ],
                                 ),
                                 const SizedBox(height: 4),
@@ -169,8 +171,9 @@ class _AccountOrdersScreenState extends State<AccountOrdersScreen> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text('${formatDateShort(o.pickupDate)} · ${o.pickupSlot}', style: AppTextStyles.caption),
-                                    Text(formatRupiah(o.total), style: AppTextStyles.price),
+                                    Expanded(child: Text('${formatDateShort(o.pickupDate)} · ${o.pickupSlot}', style: AppTextStyles.caption)),
+                                    const SizedBox(width: 8),
+                                    Flexible(child: Text(formatRupiah(o.total), style: AppTextStyles.price, textAlign: TextAlign.end)),
                                   ],
                                 ),
                               ],

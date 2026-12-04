@@ -1,3 +1,4 @@
+import '../../../../core/utils/product_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +17,7 @@ class RelatedProductsSection extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text('Produk Serupa', style: AppTextStyles.h2),
       const SizedBox(height: 12),
-      GridView.builder(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 8, crossAxisSpacing: 8, childAspectRatio: 0.6),
+      GridView.builder(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), gridDelegate: productGridDelegate(context),
         itemCount: related.length,
         itemBuilder: (_, i) => ProductCard(
             product: related[i],

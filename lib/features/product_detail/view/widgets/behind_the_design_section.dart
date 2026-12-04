@@ -27,7 +27,7 @@ class BehindTheDesignSection extends StatelessWidget {
         const SizedBox(height: 12),
         Text(s.title, style: AppTextStyles.h2.copyWith(height: 1.25)),
         const SizedBox(height: 8),
-        Text(s.body, style: AppTextStyles.body.copyWith(height: 1.375)),
+        Text(s.body, style: AppTextStyles.body.copyWith(height: 1.45), textAlign: TextAlign.justify),
         const SizedBox(height: 12),
         Container(
           width: double.infinity,
@@ -36,7 +36,7 @@ class BehindTheDesignSection extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('PROSES PEMBUATAN', style: AppTextStyles.eyebrow),
             const SizedBox(height: 4),
-            Text(s.process ?? '', style: AppTextStyles.body.copyWith(height: 1.375)),
+            Text(s.process ?? '', style: AppTextStyles.body.copyWith(height: 1.45), textAlign: TextAlign.justify),
             if (s.processImages.isNotEmpty) ...[
               const SizedBox(height: 12),
               SizedBox(

@@ -165,7 +165,7 @@ class _MyStoriesScreenState extends State<MyStoriesScreen> {
                                         ),
                                       ),
                                     ] else
-                                      Text('Belum ada cerita', style: AppTextStyles.caption),
+                                      Text('Belum ada cerita', style: AppTextStyles.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
                                   ],
                                 ),
                               ),

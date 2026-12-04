@@ -25,12 +25,12 @@ class CategoryGrid extends StatelessWidget {
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 4,
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
-            // Tinggi tile mengikuti TSX: py-2 + ikon 36 + gap 6 + 1 baris label.
-            mainAxisExtent: 80,
+            // Padding, ikon, jarak, dua baris label, dan border.
+            mainAxisExtent: 60 + MediaQuery.textScalerOf(context).scale(12 * 1.5).ceilToDouble() * 2,
           ),
           itemCount: categories.length,
           itemBuilder: (_, i) {
@@ -72,7 +72,8 @@ class CategoryGrid extends StatelessWidget {
                         fit: BoxFit.scaleDown,
                         child: Text(
                           c.name,
-                          style: AppTextStyles.label,
+                          style: AppTextStyles.label.copyWith(fontSize: 12),
+                          maxLines: 1,
                           textAlign: TextAlign.center,
                         ),
                       ),

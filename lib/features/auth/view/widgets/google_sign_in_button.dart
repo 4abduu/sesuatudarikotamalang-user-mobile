@@ -50,14 +50,15 @@ class GoogleSignInButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
+              Flexible(child: Text(
                 label,
+                textAlign: TextAlign.center,
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.foreground,
                 ),
-              ),
+              )),
             ],
           ),
         ),

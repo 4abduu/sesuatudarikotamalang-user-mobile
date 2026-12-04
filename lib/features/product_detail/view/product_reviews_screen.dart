@@ -228,7 +228,7 @@ class _ProductReviewsScreenState extends State<ProductReviewsScreen> {
         children: [
           // Kolom kiri: Nilai rata-rata & bintang
           SizedBox(
-            width: 110,
+            width: MediaQuery.textScalerOf(context).scale(110),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -237,7 +237,10 @@ class _ProductReviewsScreenState extends State<ProductReviewsScreen> {
                   style: AppTextStyles.h1.copyWith(fontSize: 36, height: 1.1),
                 ),
                 const SizedBox(height: 6),
-                RatingStars(value: summary.avgRating, size: 14, showValue: true),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: RatingStars(value: summary.avgRating, size: 14, showValue: true),
+                ),
                 const SizedBox(height: 6),
                 Text(
                   '${summary.reviewCount} ulasan',
@@ -280,6 +283,8 @@ class _ProductReviewsScreenState extends State<ProductReviewsScreen> {
                         width: 24,
                         child: Text(
                           '$count',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.caption.copyWith(color: AppColors.muted),
                           textAlign: TextAlign.end,
                         ),

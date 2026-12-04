@@ -588,7 +588,8 @@ class _PointField extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: AppTextStyles.label),
+            Expanded(child: Text(label, style: AppTextStyles.label)),
+            const SizedBox(width: 8),
             ValueListenableBuilder<TextEditingValue>(
               valueListenable: controller,
               builder: (_, v, __) => Text(
@@ -643,7 +644,7 @@ class _LoadingView extends StatelessWidget {
               child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.moss),
             ),
             const SizedBox(width: 10),
-            Text('AI lagi merangkai ceritamu…', style: AppTextStyles.title.copyWith(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.moss)),
+            Expanded(child: Text('AI lagi merangkai ceritamu…', style: AppTextStyles.title.copyWith(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.moss))),
           ],
         ),
         const SizedBox(height: 12),

@@ -269,7 +269,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppColors.border),
                 ),
-                child: SwitchListTile(
+                child: Material(color: Colors.transparent, child: SwitchListTile(
                   value: _limited,
                   onChanged: form.isSaving
                       ? null
@@ -286,7 +286,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   trackOutlineColor:
                       WidgetStateProperty.all(Colors.transparent),
                   contentPadding: EdgeInsets.zero,
-                ),
+                )),
               ),
               const SizedBox(height: 16),
               VariantBuilder(

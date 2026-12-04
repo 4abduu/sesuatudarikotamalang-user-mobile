@@ -86,7 +86,7 @@ class _AboutScreenState extends State<AboutScreen> {
                       const SizedBox(height: 12),
                       for (var i = 0; i < paragraphs.length; i++) ...[
                         if (i > 0) const SizedBox(height: 12),
-                        Text(paragraphs[i], style: AppTextStyles.body.copyWith(height: 1.5)),
+                        Text(paragraphs[i], style: AppTextStyles.body.copyWith(height: 1.5), textAlign: TextAlign.justify),
                       ],
                     ],
                   ),

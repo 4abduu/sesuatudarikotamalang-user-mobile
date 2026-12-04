@@ -55,7 +55,9 @@ class _ProductReviewsSectionState extends State<ProductReviewsSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          runSpacing: 6,
           children: [
             Text(widget.product.rating.toStringAsFixed(1),
                 style: AppTextStyles.h1),
@@ -104,11 +106,11 @@ class _ProductReviewsSectionState extends State<ProductReviewsSection> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
+                    Flexible(child: Text(
                       'Lihat semua ulasan ($totalCount)',
                       style: AppTextStyles.label
                           .copyWith(color: AppColors.primary),
-                    ),
+                    )),
                     const SizedBox(width: 4),
                     const Icon(Icons.arrow_forward_ios,
                         size: 12, color: AppColors.primary),

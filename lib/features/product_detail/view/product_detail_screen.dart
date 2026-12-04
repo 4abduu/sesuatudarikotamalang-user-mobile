@@ -115,7 +115,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 children: [
                   RatingStars(value: product.rating, size: 14, showValue: true),
                   Text('${product.soldCount} terjual', style: AppTextStyles.caption),
-                  Text('•', style: AppTextStyles.caption),
                   Text(
                     product.totalStock <= 0
                         ? 'Stok habis'
@@ -131,7 +130,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ),
                   ),
                   if (product.isOfficial) ...[
-                    Text('•', style: AppTextStyles.caption),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
@@ -248,7 +246,7 @@ class _VariantCard extends StatelessWidget {
           backgroundColor: AppColors.surface,
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
           builder: (_) => SafeArea(
-            child: Padding(
+            child: SingleChildScrollView(child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -259,7 +257,7 @@ class _VariantCard extends StatelessWidget {
                   VariantPicker(product: product, provider: provider),
                 ],
               ),
-            ),
+            )),
           ),
         );
       },

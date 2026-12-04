@@ -81,7 +81,7 @@ class _HoldCountdownWidgetState extends State<HoldCountdownWidget> {
               children: [
                 const Icon(Icons.chat_outlined, size: 14, color: AppColors.moss),
                 const SizedBox(width: 6),
-                Text('Ada kendala? Hubungi kami via WhatsApp', style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.moss, decoration: TextDecoration.underline)),
+                Flexible(child: Text('Ada kendala? Hubungi kami via WhatsApp', style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.moss, decoration: TextDecoration.underline))),
               ],
             ),
           ),

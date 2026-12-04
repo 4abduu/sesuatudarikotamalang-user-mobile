@@ -57,7 +57,7 @@ class CreatorProfileHeader extends StatelessWidget {
             children: [
               Text(
                 'Halo, $displayName!',
-                style: AppTextStyles.h1.copyWith(fontSize: 26),
+                style: AppTextStyles.h1.copyWith(fontSize: 22, height: 1.25),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),

@@ -1,3 +1,4 @@
+import '../../../core/utils/product_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -59,8 +60,10 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
             Text(creator.name, style: AppTextStyles.h1.copyWith(height: 1.25), textAlign: TextAlign.center),
             Text('@${creator.handle}', style: AppTextStyles.bodyMuted),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              runSpacing: 6,
               children: [
                 RatingStars(value: creator.rating, size: 14, showValue: true),
                 const SizedBox(width: 8),
@@ -81,7 +84,7 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
               child: Text(
                 creator.bio.isNotEmpty ? creator.bio : 'Kreator resmi Kayutangan.',
                 style: AppTextStyles.body.copyWith(height: 1.375),
-                textAlign: TextAlign.center,
+                textAlign: TextAlign.justify,
               ),
             ),
 
@@ -100,12 +103,7 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 8,
-                  crossAxisSpacing: 8,
-                  childAspectRatio: 0.6,
-                ),
+                gridDelegate: productGridDelegate(context),
                 itemCount: profile.products.length,
                 itemBuilder: (_, i) => ProductCard(
                   product: profile.products[i],

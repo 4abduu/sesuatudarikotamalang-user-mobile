@@ -69,7 +69,7 @@ class _CartOptionsSheetState extends State<CartOptionsSheet> {
           final limit = max(0, min(stock, 10) - inCart);
           quantity = limit == 0 ? 1 : min(quantity, limit);
           return Padding(padding: const EdgeInsets.all(20), child: Column(children: [
-            Row(children: [Expanded(child: Text(model.product.name, style: Theme.of(context).textTheme.titleLarge)), IconButton(onPressed: saving ? null : () => Navigator.pop(context), icon: const Icon(Icons.close))]),
+            Row(children: [Expanded(child: Text(model.product.name, style: Theme.of(context).textTheme.titleLarge, maxLines: 2, overflow: TextOverflow.ellipsis)), IconButton(onPressed: saving ? null : () => Navigator.pop(context), icon: const Icon(Icons.close))]),
             Expanded(child: SingleChildScrollView(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               VariantPicker(product: model.product, provider: model),
               const SizedBox(height: 16),

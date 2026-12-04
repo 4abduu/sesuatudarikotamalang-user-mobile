@@ -350,8 +350,12 @@ class _RefundSection extends StatelessWidget {
         actionWidget = SizedBox(
           width: double.infinity,
           child: ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
             icon: const Icon(Icons.chat_outlined, size: 16),
-            label: const Text('Ajukan pembatalan via WhatsApp'),
+            label: const Text('Ajukan pembatalan via WhatsApp', maxLines: 1, overflow: TextOverflow.ellipsis),
             onPressed: () {
               final tpl = 'Halo admin Sesuatu DariKota Malang, saya ingin mengajukan pembatalan dan refund untuk pesanan ${order.orderNumber} (total ${formatRupiah(order.total)}), dibayar pada $paidAt. Mohon diproses. Terima kasih.';
               _openWhatsApp(context, tpl);

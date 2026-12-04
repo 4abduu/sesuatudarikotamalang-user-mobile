@@ -33,7 +33,7 @@ class ReviewCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
+              Expanded(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(review.author, style: AppTextStyles.label),
@@ -42,7 +42,7 @@ class ReviewCard extends StatelessWidget {
                     style: AppTextStyles.caption,
                   ),
                 ],
-              ),
+              )),
               RatingStars(value: review.rating.toDouble(), size: 12, showValue: true),
             ],
           ),

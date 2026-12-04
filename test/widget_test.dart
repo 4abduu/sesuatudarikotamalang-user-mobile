@@ -25,6 +25,8 @@ void main() {
 
   testWidgets('app boots with providers', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final dependencies = AppDependencies();
 
     await tester.pumpWidget(
@@ -56,5 +58,7 @@ void main() {
     );
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    final loadingContext = tester.element(find.byType(CircularProgressIndicator));
+    expect(MediaQuery.textScalerOf(loadingContext).scale(20), 23);
   });
 }

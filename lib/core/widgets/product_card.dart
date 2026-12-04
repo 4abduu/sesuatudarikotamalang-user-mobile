@@ -122,7 +122,7 @@ class ProductCard extends StatelessWidget {
               Row(mainAxisSize: MainAxisSize.min, children: [
                 const Icon(Icons.check_circle, size: 11, color: AppColors.primary),
                 const SizedBox(width: 3),
-                Text('Official Store', style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.primary)),
+                Flexible(child: Text('Official Store', style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.primary), maxLines: 1, overflow: TextOverflow.ellipsis)),
               ]),
             ],
             const SizedBox(height: 2),
@@ -143,7 +143,9 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Row(
+                if (product.reviewCount == 0)
+                  Text('Baru', style: GoogleFonts.poppins(fontSize: 11, color: AppColors.muted))
+                else Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.star_rounded, size: 13, color: AppColors.mustard),
@@ -161,7 +163,7 @@ class ProductCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 2),
-            Text('${product.soldCount} terjual', style: GoogleFonts.poppins(fontSize: 10, color: AppColors.muted)),
+            Text('${product.soldCount} terjual', style: GoogleFonts.poppins(fontSize: 10, color: AppColors.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
           ])),
         ]),
         ),

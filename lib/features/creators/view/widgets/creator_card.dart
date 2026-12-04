@@ -58,7 +58,7 @@ class CreatorCard extends StatelessWidget {
               const SizedBox(height: 2),
               Text(creator.bio, style: caption11, maxLines: 1, overflow: TextOverflow.ellipsis),
               const SizedBox(height: 4),
-              Row(children: [
+              Wrap(crossAxisAlignment: WrapCrossAlignment.center, runSpacing: 4, children: [
                 Text('${creator.productCount} produk', style: caption11),
                 const SizedBox(width: 8),
                 RatingStars(value: creator.rating, size: 10, showValue: true),

@@ -66,7 +66,7 @@ class PrimaryButton extends StatelessWidget {
             ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.onPrimary))
             : Row(mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
                 if (icon != null) ...[icon!, const SizedBox(width: 8)],
-                Text(label),
+                Flexible(child: Text(label, textAlign: TextAlign.center)),
               ]),
         ),
       ),

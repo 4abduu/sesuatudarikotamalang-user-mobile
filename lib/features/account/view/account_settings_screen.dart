@@ -236,8 +236,10 @@ class _ProfileSectionState extends State<_ProfileSection> {
         ),
       ),
       const SizedBox(height: 4),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        runSpacing: 8,
         children: [
           TextButton(
             onPressed: _isUploadingAvatar ? null : _pickImage,
@@ -483,8 +485,15 @@ class _ChangeEmailOtpSectionState extends State<_ChangeEmailOtpSection> {
 
     setState(() => _isLoading = true);
     try {
-      await context.read<ChangeEmailViewModel>().request(newEmail);
+      final viewModel = context.read<ChangeEmailViewModel>();
+      final sent = await viewModel.request(newEmail);
       if (mounted) {
+        if (!sent) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(viewModel.actionError ?? 'Kode OTP gagal dikirim. Coba lagi.')),
+          );
+          return;
+        }
         setState(() => _otpSent = true);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Kode verifikasi telah dikirim ke $_oldEmail')),
@@ -510,8 +519,15 @@ class _ChangeEmailOtpSectionState extends State<_ChangeEmailOtpSection> {
 
     setState(() => _isLoading = true);
     try {
-      await context.read<ChangeEmailViewModel>().verify(code);
+      final viewModel = context.read<ChangeEmailViewModel>();
+      final verified = await viewModel.verify(code);
       if (mounted) {
+        if (!verified) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(viewModel.actionError ?? 'Kode OTP gagal diverifikasi. Coba lagi.')),
+          );
+          return;
+        }
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Email berhasil diganti!')));
         setState(() {
           _otpSent = false;
@@ -638,8 +654,7 @@ class _OtpBoxes extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(6, (i) {
                   final focused = focusNode.hasFocus && i == (text.length < 6 ? text.length : 5);
-                  return Container(
-                    width: 44,
+                  return Expanded(child: Container(
                     height: 44,
                     margin: EdgeInsets.only(left: i == 0 ? 0 : 8),
                     alignment: Alignment.center,
@@ -655,7 +670,7 @@ class _OtpBoxes extends StatelessWidget {
                       i < text.length ? text[i] : '',
                       style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w700),
                     ),
-                  );
+                  ));
                 }),
               );
             },

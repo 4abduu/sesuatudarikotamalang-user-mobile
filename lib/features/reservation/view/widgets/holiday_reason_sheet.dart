@@ -18,7 +18,7 @@ Future<void> showHolidayReasonSheet(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (ctx) => SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -56,7 +56,7 @@ Future<void> showHolidayReasonSheet(
             ),
           ],
         ),
-      ),
+      )),
     ),
   );
 }

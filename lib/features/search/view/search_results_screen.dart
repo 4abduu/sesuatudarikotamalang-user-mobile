@@ -1,3 +1,4 @@
+import '../../../core/utils/product_grid.dart';
 import '../../../core/utils/infinite_scroll.dart';
 import '../../../core/widgets/load_more_footer.dart';
 import 'package:flutter/material.dart';
@@ -105,12 +106,7 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
-                    childAspectRatio: 0.72,
-                  ),
+                  gridDelegate: productGridDelegate(context),
                   itemCount: products.length,
                   itemBuilder: (_, i) => ProductCard(
                     product: products[i],
@@ -220,7 +216,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(title, style: AppTextStyles.h3),
+        Flexible(child: Text(title, style: AppTextStyles.h3)),
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),

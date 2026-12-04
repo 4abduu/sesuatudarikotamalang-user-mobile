@@ -1,5 +1,9 @@
 class AppDimens {
   AppDimens._();
+  // Batas dapat disetel; maksimum 1.0 praktis menonaktifkan pembesaran
+  // font sistem, sedangkan 1.15 tetap memberi ruang aksesibilitas.
+  static const double minTextScale = 0.9;
+  static const double maxTextScale = 1.15;
   static const double pagePadding = 16;
   static const double cardRadius = 20;
   static const double buttonRadius = 999;

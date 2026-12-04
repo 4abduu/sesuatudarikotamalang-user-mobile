@@ -25,10 +25,18 @@ class _VariantBuilderState extends State<VariantBuilder> {
   final _stockHelpKey = GlobalKey();
   final _stockFieldKey = GlobalKey();
   final _addOptionKey = GlobalKey();
+  FeatureTourHandle? _tour;
+
+  @override
+  void dispose() {
+    _tour?.close();
+    super.dispose();
+  }
 
   void _startTour() {
     final hasCombinations = _combos.isNotEmpty;
-    showFeatureTour(context, [
+    _tour?.close();
+    _tour = showFeatureTour(context, [
       FeatureTourStep(target: _variantTitleKey, title: 'Susun varian dulu', description: 'Buat opsi seperti Ukuran, Warna, atau Motif, lalu isi nilai yang tersedia.'),
       FeatureTourStep(target: _addOptionKey, title: 'Tambah opsi varian', description: 'Tekan + Tambah Opsi, lalu isi nama opsi dan nilainya. Contoh: Ukuran berisi S, M, L.'),
       FeatureTourStep(
@@ -102,7 +110,7 @@ class _VariantBuilderState extends State<VariantBuilder> {
       ] else ...[
         const SizedBox(height: 8),
         Text(
-          'Struktur varian sudah tersimpan dan dikunci agar pesanan serta riwayat stok tetap konsisten. Stok tiap kombinasi masih dapat diubah.',
+          'Struktur varian sudah tersimpan dan dikunci agar pesanan serta riwayat stok tetap konsisten.',
           style: AppTextStyles.caption.copyWith(color: AppColors.foreground),
         ),
       ],
@@ -133,7 +141,32 @@ class _VariantBuilderState extends State<VariantBuilder> {
         ),
       ),
       const SizedBox(height: 12),
-      if (_combos.isNotEmpty) ...[
+      if (_combos.isEmpty) ...[
+        Text('Stok Produk (Tanpa Varian)', style: AppTextStyles.label),
+        const SizedBox(height: 8),
+        TextFormField(
+          key: _stockFieldKey,
+          initialValue: (_stocks.isNotEmpty ? _stocks.values.first : 0).toString(),
+          keyboardType: TextInputType.number,
+          style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.foreground),
+          decoration: InputDecoration(
+            isDense: true,
+            hintText: '0',
+            labelText: 'Jumlah stok',
+            filled: true,
+            fillColor: AppColors.background,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
+            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.primary, width: 1.5)),
+            contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+          ),
+          onChanged: (v) {
+            final stockKey = _stocks.isNotEmpty ? _stocks.keys.first : 'Standar';
+            _stocks[stockKey] = int.tryParse(v) ?? 0;
+            widget.onChanged((_opts, _stocks));
+          },
+        ),
+      ] else ...[
         Text('Stok per Kombinasi (${_combos.length} kombinasi)', style: AppTextStyles.label),
         const SizedBox(height: 8),
         // Tabel varian TSX: header surfaceAlt 10px bold, baris surface 11px, border antar baris.

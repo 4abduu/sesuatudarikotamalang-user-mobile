@@ -52,7 +52,7 @@ class SecondaryButton extends StatelessWidget {
         ),
         child: Row(mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
           if (icon != null) ...[icon!, SizedBox(width: compact ? 6 : 8)],
-          Text(label),
+          Flexible(child: Text(label, textAlign: TextAlign.center)),
         ]),
       ),
     );

@@ -177,8 +177,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   onTap: vm.isSubmitting ? null : _loginWithGoogle,
                 ),
                 const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  runSpacing: 6,
                   children: [
                     Text('Belum punya akun? ', style: AppTextStyles.bodyMuted),
                     GestureDetector(

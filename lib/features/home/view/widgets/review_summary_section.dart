@@ -61,7 +61,7 @@ class _ReviewSummarySectionState extends State<ReviewSummarySection> {
                   Text(r.comment, style: AppTextStyles.body.copyWith(height: 1.375)),
                   const SizedBox(height: 8),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Column(
+                    Expanded(child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(r.author, style: AppTextStyles.label),
@@ -70,7 +70,7 @@ class _ReviewSummarySectionState extends State<ReviewSummarySection> {
                           style: AppTextStyles.caption,
                         ),
                       ],
-                    ),
+                    )),
                     RatingStars(value: r.rating.toDouble(), size: 12, showValue: true),
                   ]),
                 ]),

@@ -180,7 +180,7 @@ class _PickupCalendarState extends State<PickupCalendar> {
         ),
       ),
       const SizedBox(width: 6),
-      Text(label, style: AppTextStyles.caption),
+      Flexible(child: Text(label, style: AppTextStyles.caption)),
     ]);
   }
 

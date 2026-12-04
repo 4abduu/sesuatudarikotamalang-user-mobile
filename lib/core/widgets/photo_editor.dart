@@ -115,7 +115,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (sheetCtx) {
         return SafeArea(
-          child: Column(
+          child: SingleChildScrollView(child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (canMakeMain)
@@ -160,7 +160,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
                 },
               ),
             ],
-          ),
+          )),
         );
       },
     );

@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
@@ -10,18 +11,38 @@ class FeatureTourStep {
   const FeatureTourStep({required this.target, required this.title, required this.description});
 }
 
-Future<void> showFeatureTour(BuildContext context, List<FeatureTourStep> steps) async {
-  if (steps.isEmpty) return;
-  late OverlayEntry entry;
-  entry = OverlayEntry(
+class FeatureTourHandle {
+  OverlayEntry? _entry;
+  LocalHistoryEntry? _history;
+
+  void close() {
+    final entry = _entry;
+    _entry = null;
+    entry?.remove();
+    entry?.dispose();
+    final history = _history;
+    _history = null;
+    history?.remove();
+  }
+}
+
+FeatureTourHandle showFeatureTour(BuildContext context, List<FeatureTourStep> steps) {
+  final handle = FeatureTourHandle();
+  if (steps.isEmpty) return handle;
+  final entry = OverlayEntry(
     builder: (_) => _FeatureTourOverlay(
       steps: steps,
-      onFinished: () {
-        if (entry.mounted) entry.remove();
-      },
+      onFinished: handle.close,
     ),
   );
+  handle._entry = entry;
   Overlay.of(context, rootOverlay: true).insert(entry);
+  final route = ModalRoute.of(context);
+  if (route != null) {
+    handle._history = LocalHistoryEntry(onRemove: handle.close);
+    route.addLocalHistoryEntry(handle._history!);
+  }
+  return handle;
 }
 
 class _FeatureTourOverlay extends StatefulWidget {
@@ -34,22 +55,41 @@ class _FeatureTourOverlay extends StatefulWidget {
   State<_FeatureTourOverlay> createState() => _FeatureTourOverlayState();
 }
 
-class _FeatureTourOverlayState extends State<_FeatureTourOverlay> {
+class _FeatureTourOverlayState extends State<_FeatureTourOverlay> with WidgetsBindingObserver {
   int _index = 0;
+  int _measurement = 0;
   Rect? _targetRect;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _locateTarget();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeMetrics() => _locateTarget();
+
   void _locateTarget() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    final measurement = ++_measurement;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      final renderObject = widget.steps[_index].target.currentContext?.findRenderObject();
+      final targetContext = widget.steps[_index].target.currentContext;
+      if (targetContext == null) return;
+      await Scrollable.ensureVisible(targetContext,
+        alignment: 0.35, duration: const Duration(milliseconds: 250));
+      if (!mounted || measurement != _measurement || !targetContext.mounted) return;
+      final renderObject = targetContext.findRenderObject();
       if (renderObject is RenderBox && renderObject.hasSize) {
-        final origin = renderObject.localToGlobal(Offset.zero);
+        final overlayBox = Overlay.of(context, rootOverlay: true).context.findRenderObject();
+        final origin = renderObject.localToGlobal(Offset.zero,
+          ancestor: overlayBox is RenderBox ? overlayBox : null);
         setState(() => _targetRect = origin & renderObject.size);
       }
     });
@@ -70,11 +110,20 @@ class _FeatureTourOverlayState extends State<_FeatureTourOverlay> {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.sizeOf(context);
+    final padding = MediaQuery.paddingOf(context);
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    final safeTop = padding.top + 16;
+    final safeBottom = media.height - math.max(padding.bottom, keyboard) - 16;
     final rect = _targetRect ?? Rect.fromLTWH(media.width / 2 - 32, media.height / 2 - 32, 64, 64);
-    final double tooltipWidth = (media.width - 32).clamp(240.0, 340.0).toDouble();
-    final double left = (rect.center.dx - tooltipWidth / 2).clamp(16.0, media.width - tooltipWidth - 16.0).toDouble();
-    final below = rect.bottom + 16 < media.height - 190;
-    final double top = (below ? rect.bottom + 16 : (rect.top - 190).clamp(16.0, media.height - 174.0)).toDouble();
+    final tooltipWidth = math.min(340.0, media.width - padding.horizontal - 32);
+    final left = (rect.center.dx - tooltipWidth / 2)
+        .clamp(padding.left + 16, media.width - padding.right - tooltipWidth - 16).toDouble();
+    final below = rect.center.dy < (safeTop + safeBottom) / 2;
+    final available = math.max(0.0, safeBottom - safeTop);
+    final maxHeight = math.min(media.height * 0.45, available);
+    // Tetap di area aman ketika target sangat tinggi atau di luar layar.
+    final top = (rect.bottom + 16).clamp(safeTop, math.max(safeTop, safeBottom - maxHeight)).toDouble();
+    final bottomEdge = (rect.top - 16).clamp(math.min(safeBottom, safeTop + maxHeight), safeBottom).toDouble();
     final step = widget.steps[_index];
 
     return Material(
@@ -83,27 +132,35 @@ class _FeatureTourOverlayState extends State<_FeatureTourOverlay> {
         Positioned.fill(child: CustomPaint(painter: _TourShadePainter(rect))),
         Positioned(
           left: left,
-          top: top,
+          top: below ? top : null,
+          bottom: below ? null : media.height - bottomEdge,
           width: tooltipWidth,
           child: Material(
             color: AppColors.surface,
             elevation: 10,
             borderRadius: BorderRadius.circular(16),
-            child: Padding(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxHeight),
+              child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Row(children: [
+                Flexible(child: SingleChildScrollView(child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [Row(children: [
                   Expanded(child: Text(step.title, style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.foreground))),
                   Text('${_index + 1}/${widget.steps.length}', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
                 ]),
                 const SizedBox(height: 8),
                 Text(step.description, style: const TextStyle(fontSize: 13, color: AppColors.foreground, height: 1.35)),
+                ]))),
                 const SizedBox(height: 12),
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(onPressed: _next, child: Text(_index == widget.steps.length - 1 ? 'Selesai' : 'Lanjut')),
                 ),
               ]),
+            ),
             ),
           ),
         ),

@@ -1,3 +1,4 @@
+import '../../../../core/utils/product_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -20,7 +21,7 @@ class RecommendationSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Paling banyak diburu', style: AppTextStyles.h2),
+            Expanded(child: Text('Paling banyak diburu', style: AppTextStyles.h2, maxLines: 2, overflow: TextOverflow.ellipsis)),
             TextButton(
               onPressed: () => context.push('/katalog'),
               style: TextButton.styleFrom(
@@ -44,12 +45,7 @@ class RecommendationSection extends StatelessWidget {
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-              childAspectRatio: 0.6, // gambar ±persegi (aspect-square) + blok info
-            ),
+            gridDelegate: productGridDelegate(context),
             itemCount: top.length,
             itemBuilder: (_, i) => ProductCard(
               product: top[i],
