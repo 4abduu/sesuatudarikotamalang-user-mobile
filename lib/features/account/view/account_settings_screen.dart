@@ -381,17 +381,19 @@ class _AvatarCropDialogState extends State<_AvatarCropDialog> {
                 : Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      ClipOval(
-                        child: SizedBox(
-                          width: _viewport,
-                          height: _viewport,
-                          child: ColoredBox(
-                            color: Colors.black,
-                            child: GestureDetector(
-                              onPanUpdate: (details) => setState(() => _offset = _clampOffset(_offset + details.delta, image, _zoom)),
-                              child: CustomPaint(
-                                size: const Size.square(_viewport),
-                                painter: _AvatarCropPainter(image, _baseScale(image) * _zoom, _offset, _viewport),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: _viewport, maxHeight: _viewport),
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: ClipOval(
+                            child: ColoredBox(
+                              color: Colors.black,
+                              child: GestureDetector(
+                                onPanUpdate: (details) => setState(() => _offset = _clampOffset(_offset + details.delta, image, _zoom)),
+                                child: CustomPaint(
+                                  size: const Size.square(_viewport),
+                                  painter: _AvatarCropPainter(image, _baseScale(image) * _zoom, _offset, _viewport),
+                                ),
                               ),
                             ),
                           ),

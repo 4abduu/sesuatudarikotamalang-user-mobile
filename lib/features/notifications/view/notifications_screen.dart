@@ -127,20 +127,33 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     return AppScaffold(
       title: 'Notifikasi',
-      actions: [
-        if (total > 0)
-          IconButton(
-            icon: const Icon(Icons.delete_sweep_outlined),
-            tooltip: 'Hapus semua ($total)',
-            onPressed: () => _handleDeleteAll(provider),
-          ),
-        if (provider.unreadCount > 0)
-          TextButton(
-            onPressed: () => provider.markAllRead(),
-            child: const Text('Tandai dibaca', style: TextStyle(fontSize: 12)),
-          ),
-      ],
-      body: RefreshIndicator(
+      body: Column(
+        children: [
+          if (total > 0 || provider.unreadCount > 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 12, 0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  if (total > 0)
+                    IconButton(
+                      icon: const Icon(Icons.delete_outline, size: 20, color: AppColors.foreground),
+                      tooltip: 'Hapus semua ($total)',
+                      onPressed: () => _handleDeleteAll(provider),
+                    ),
+                  if (provider.unreadCount > 0)
+                    TextButton(
+                      onPressed: () => provider.markAllRead(),
+                      child: const Text(
+                        'Tandai dibaca',
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.foreground),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          Expanded(
+            child: RefreshIndicator(
         onRefresh: () => provider.fetchNotifications(),
         child: provider.isLoading && items.isEmpty
             ? const Center(child: CircularProgressIndicator())
@@ -197,6 +210,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       );
                     },
                   ),
+      ),
+          ),
+        ],
       ),
     );
   }
