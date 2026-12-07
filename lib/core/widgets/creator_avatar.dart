@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
+import 'app_image.dart';
 
 /// Avatar toko/kreator: foto bila ada, selain itu inisial di atas gradien
 /// terracotta (sama dengan tampilan kartu kreator sebelumnya).
@@ -75,32 +76,11 @@ class CreatorAvatar extends StatelessWidget {
         ),
       );
     }
-    final url = avatarUrl;
-    if (url == null || url.isEmpty) return _fallback();
     return ClipOval(
       child: SizedBox(
         width: size,
         height: size,
-        child: Image.network(
-          url,
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => _fallback(),
-          loadingBuilder: (context, child, progress) {
-            if (progress == null) return child;
-            return Container(
-              color: AppColors.surfaceAlt,
-              alignment: Alignment.center,
-              child: SizedBox(
-                width: size * 0.3,
-                height: size * 0.3,
-                child: const CircularProgressIndicator(
-                    strokeWidth: 2, color: AppColors.primary),
-              ),
-            );
-          },
-        ),
+        child: AppImage(url: avatarUrl, kind: AppImageKind.profile, label: name, width: size, height: size),
       ),
     );
   }

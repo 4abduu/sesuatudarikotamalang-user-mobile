@@ -18,7 +18,8 @@ class CatalogViewModel extends ChangeNotifier {
   String? _activeSort;
 
   List<CategoryModel> get categories => _categories;
-  List<ProductModel> get catalogProducts => _page.items;
+  List<ProductModel> get catalogProducts =>
+      _page.items.where((product) => !product.isOutOfStock).toList();
   int get catalogTotal => _page.total;
   bool get catalogHasMore => _page.hasMore;
   bool get isCatalogLoading => _page.isLoading;

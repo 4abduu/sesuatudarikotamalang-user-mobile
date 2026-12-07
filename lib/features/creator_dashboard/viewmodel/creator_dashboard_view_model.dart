@@ -40,7 +40,10 @@ class CreatorDashboardViewModel extends ChangeNotifier {
       }
       final products = await _products.getMine();
       if (_disposed || request != _requestId) return;
-      _myProducts = products;
+      _myProducts = [
+        ...products.where((product) => !product.isOutOfStock),
+        ...products.where((product) => product.isOutOfStock),
+      ];
     } catch (e) {
       if (_disposed || request != _requestId) return;
       _errorMessage = e.toString();

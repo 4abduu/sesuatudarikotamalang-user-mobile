@@ -31,12 +31,14 @@ class ArtImage extends StatelessWidget {
   final String? categoryId;
   final String label;
   final List<Color>? colors;
+  final bool compact;
   const ArtImage({
     super.key,
     required this.seed,
     required this.categoryId,
     required this.label,
     this.colors,
+    this.compact = false,
   });
 
   int get _hash {
@@ -59,18 +61,18 @@ class ArtImage extends StatelessWidget {
         child: Stack(
         children: [
           Positioned(
-            right: -24,
-            top: -24,
+            right: compact ? -8 : -24,
+            top: compact ? -8 : -24,
             child: CategoryMotif(
               categoryId: categoryId,
-              size: 160,
+              size: compact ? 56 : 160,
               color: AppColors.onPrimary.withValues(alpha: 0.15),
             ),
           ),
           Center(
             child: CategoryMotif(
               categoryId: categoryId,
-              size: 112,
+              size: compact ? 40 : 112,
               color: AppColors.onPrimary.withValues(alpha: 0.4),
               strokeWidth: 2.5,
             ),

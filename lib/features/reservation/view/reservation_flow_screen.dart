@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/widgets/app_image.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/routing/back_navigation.dart';
 import 'package:provider/provider.dart';
@@ -133,7 +134,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
           ...selected.map((item) => Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Card(child: Padding(padding: const EdgeInsets.all(12), child: Row(children: [
-              ClipRRect(borderRadius: BorderRadius.circular(12), child: SizedBox(width: 56, height: 56, child: item.image == null ? const Icon(Icons.image_outlined, color: AppColors.muted) : Image.network(item.image!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined, color: AppColors.muted)))),
+              ClipRRect(borderRadius: BorderRadius.circular(12), child: AppImage(width: 56, height: 56, url: item.image, kind: AppImageKind.product, seed: item.productId, label: item.productName)),
               const SizedBox(width: 12),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(item.productName, style: AppTextStyles.h3),
@@ -328,13 +329,7 @@ class _ReservationBody extends StatelessWidget {
                   gradient: const LinearGradient(colors: [AppColors.primary, AppColors.primaryLight]),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: p.product.images.isNotEmpty
-                    ? Image.network(
-                        p.product.images.first,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => const Icon(Icons.brush, color: AppColors.onPrimary),
-                      )
-                    : const Icon(Icons.brush, color: AppColors.onPrimary),
+                child: AppImage(url: p.product.images.firstOrNull, kind: AppImageKind.product, seed: p.product.id, label: p.product.name, categoryId: p.product.categoryId),
               ),
               const SizedBox(width: 12),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

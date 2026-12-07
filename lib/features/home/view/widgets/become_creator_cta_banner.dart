@@ -1,37 +1,61 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../../../auth/viewmodel/auth_view_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_shadows.dart';
-import '../../../../core/widgets/badge_chip.dart';
-import '../../../../core/widgets/illustrations/swirl_ornament_painter.dart';
-import '../../../../data/models/product_model.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../auth/viewmodel/auth_view_model.dart';
 
+/// Ajakan jadi kreator versi ramping. Kondisi tampil tidak berubah:
+/// disembunyikan untuk akun yang sudah menjadi kreator.
 class BecomeCreatorCtaBanner extends StatelessWidget {
   const BecomeCreatorCtaBanner({super.key});
+
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthViewModel>();
     if (auth.isAuthenticated && !auth.isBuyer) return const SizedBox.shrink();
-    return Container(padding: const EdgeInsets.all(20), decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(24), boxShadow: AppShadows.sticker),
-      child: Stack(clipBehavior: Clip.none, children: [
-        // Ornamen swirl 80px, 20%, sedikit keluar dari sudut kanan atas (-mr-2 -mt-2).
-        Positioned(
-          top: -8,
-          right: -8,
-          child: SwirlOrnament(size: 80, color: AppColors.onPrimary.withValues(alpha: 0.2)),
-        ),
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Align(alignment: Alignment.centerLeft, child: BadgeChip(badge: BadgeType.limited)),
-          const SizedBox(height: 12),
-          Text('Punya karya sendiri? Gabung jadi kreator kami.', style: GoogleFonts.baloo2(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.onPrimary, height: 1.2)),
-          const SizedBox(height: 8),
-          Text('Konsinyasikan karyamu di toko fisik Kayutangan. Kami bantu kurasi, pajang, dan jualkan — kamu tinggal fokus berkarya.', style: GoogleFonts.poppins(fontSize: 13, height: 1.375, color: AppColors.onPrimary.withValues(alpha: 0.8))),
-          const SizedBox(height: 16),
-          SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => context.push('/daftar-kreator'), style: ElevatedButton.styleFrom(backgroundColor: AppColors.onPrimary, foregroundColor: AppColors.primary, elevation: 0, padding: const EdgeInsets.symmetric(vertical: 14), textStyle: GoogleFonts.baloo2(fontSize: 14, fontWeight: FontWeight.w700)), child: const Text('Daftar jadi kreator'))),
-        ]),
-      ]));
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Punya karya sendiri?', style: AppTextStyles.title),
+          const SizedBox(height: 4),
+          Text(
+            'Titipkan karyamu di toko Kayutangan. Kami bantu kurasi, pajang, dan jualkan.',
+            style: AppTextStyles.bodyMuted.copyWith(fontSize: 13, height: 1.4),
+          ),
+          const SizedBox(height: 4),
+          TextButton(
+            onPressed: () => context.push('/daftar-kreator'),
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.primary,
+              minimumSize: const Size(44, 44),
+              padding: EdgeInsets.zero,
+              alignment: Alignment.centerLeft,
+              textStyle: GoogleFonts.poppins(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            child: const Wrap(
+              spacing: 4,
+              children: [
+                Text('Daftar jadi kreator'),
+                Icon(Icons.arrow_forward_rounded, size: 18),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shadows.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/image_helper.dart';
+import '../../../core/widgets/app_image.dart';
 import '../../../core/widgets/illustrations/swirl_ornament_painter.dart';
 import '../../../core/widgets/craft_cards.dart';
 import '../../../data/models/user_model.dart';
@@ -297,8 +298,6 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initials = name.split(' ').where((w) => w.isNotEmpty).map((w) => w[0]).take(2).join().toUpperCase();
-    final hasAvatar = avatarUrl != null && avatarUrl!.isNotEmpty;
     return Container(
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
@@ -324,14 +323,7 @@ class _ProfileHeader extends StatelessWidget {
           ),
         ),
         Row(children: [
-        CircleAvatar(
-          radius: 32,
-          backgroundColor: AppColors.onPrimary,
-          backgroundImage: safeImageProvider(avatarUrl),
-          child: !hasAvatar
-            ? Text(initials.isEmpty ? '?' : initials, style: AppTextStyles.display.copyWith(fontSize: 20, color: AppColors.primary))
-            : null,
-        ),
+        ClipOval(child: AppImage(provider: safeImageProvider(avatarUrl), kind: AppImageKind.profile, label: name, width: 64, height: 64)),
         const SizedBox(width: 16),
         Expanded(
           child: Column(

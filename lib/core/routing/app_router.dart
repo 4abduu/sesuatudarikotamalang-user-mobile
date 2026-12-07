@@ -110,8 +110,18 @@ GoRouter buildAppRouter(AuthViewModel auth, AppDependencies dependencies) {
       return null;
     },
     routes: [
-      GoRoute(path: RouteNames.cart, builder: (_, __) => ChangeNotifierProvider(create: (_) => CartViewModel(dependencies.cart), child: const CartScreen())),
-      GoRoute(path: '/reservasi/keranjang', builder: (_, __) => ChangeNotifierProvider(create: (_) => CartViewModel(dependencies.cart)..refresh(), child: CartCheckoutScreen(orders: OrderRepository(dependencies.api), slots: SlotRepository(dependencies.api)))),
+      GoRoute(
+          path: RouteNames.cart,
+          builder: (_, __) => ChangeNotifierProvider(
+              create: (_) => CartViewModel(dependencies.cart),
+              child: const CartScreen())),
+      GoRoute(
+          path: '/reservasi/keranjang',
+          builder: (_, __) => ChangeNotifierProvider(
+              create: (_) => CartViewModel(dependencies.cart)..refresh(),
+              child: CartCheckoutScreen(
+                  orders: OrderRepository(dependencies.api),
+                  slots: SlotRepository(dependencies.api)))),
       GoRoute(
           path: RouteNames.home,
           builder: (_, __) => ChangeNotifierProvider(
@@ -119,6 +129,7 @@ GoRouter buildAppRouter(AuthViewModel auth, AppDependencies dependencies) {
                     products: dependencies.products,
                     artisans: ArtisanRepository(dependencies.api),
                     reviews: ReviewRepository(dependencies.api),
+                    slots: SlotRepository(dependencies.api),
                   )..init(),
               child: const HomeScreen())),
       GoRoute(
@@ -140,7 +151,8 @@ GoRouter buildAppRouter(AuthViewModel auth, AppDependencies dependencies) {
               create: (_) => ProductReviewsViewModel(
                   productId: id,
                   repository: ReviewRepository(dependencies.api)),
-              child: ProductReviewsScreen(productId: id, targetReviewId: targetReviewId),
+              child: ProductReviewsScreen(
+                  productId: id, targetReviewId: targetReviewId),
             );
           }),
       GoRoute(
@@ -160,7 +172,8 @@ GoRouter buildAppRouter(AuthViewModel auth, AppDependencies dependencies) {
                           productId: id,
                           repository: ReviewRepository(dependencies.api),
                         )),
-                ChangeNotifierProvider(create: (_) => CartViewModel(dependencies.cart)),
+                ChangeNotifierProvider(
+                    create: (_) => CartViewModel(dependencies.cart)),
               ],
               child: ProductDetailScreen(productId: id),
             );
@@ -205,25 +218,27 @@ GoRouter buildAppRouter(AuthViewModel auth, AppDependencies dependencies) {
               try {
                 final decoded = jsonDecode(rawSelection);
                 if (decoded is List) {
-                  initialVariantSelection = decoded.map((value) => value?.toString()).toList();
+                  initialVariantSelection =
+                      decoded.map((value) => value?.toString()).toList();
                 }
               } catch (_) {
                 initialVariantSelection = null;
               }
             }
             return ChangeNotifierProvider(
-                create: (_) => ReservationFlowViewModel(
-                  s.pathParameters['productId']!,
-                   products: dependencies.products,
-                  artisans: ArtisanRepository(dependencies.api),
-                  orders: OrderRepository(dependencies.api),
-                  slots: SlotRepository(dependencies.api),
-                  initialVariantSelection: initialVariantSelection,
-                  initialQuantity: int.tryParse(s.uri.queryParameters['quantity'] ?? '') ?? 1,
-                ),
-                child: ReservationFlowScreen(
-                    productId: s.pathParameters['productId']!),
-              );
+              create: (_) => ReservationFlowViewModel(
+                s.pathParameters['productId']!,
+                products: dependencies.products,
+                artisans: ArtisanRepository(dependencies.api),
+                orders: OrderRepository(dependencies.api),
+                slots: SlotRepository(dependencies.api),
+                initialVariantSelection: initialVariantSelection,
+                initialQuantity:
+                    int.tryParse(s.uri.queryParameters['quantity'] ?? '') ?? 1,
+              ),
+              child: ReservationFlowScreen(
+                  productId: s.pathParameters['productId']!),
+            );
           }),
       GoRoute(
           path: RouteNames.daftarKreator,
@@ -252,7 +267,7 @@ GoRouter buildAppRouter(AuthViewModel auth, AppDependencies dependencies) {
           path: RouteNames.creatorDashboard,
           builder: (_, __) => ChangeNotifierProvider(
                 create: (_) => CreatorDashboardViewModel(
-                   products: dependencies.products,
+                  products: dependencies.products,
                   artisans: ArtisanRepository(dependencies.api),
                 )..init(),
                 child: const CreatorDashboardScreen(),
@@ -330,7 +345,7 @@ GoRouter buildAppRouter(AuthViewModel auth, AppDependencies dependencies) {
                 providers: [
                   ChangeNotifierProvider(
                       create: (_) => CreatorDashboardViewModel(
-                             products: dependencies.products,
+                            products: dependencies.products,
                             artisans: ArtisanRepository(dependencies.api),
                           )),
                   ChangeNotifierProvider(
@@ -381,7 +396,8 @@ GoRouter buildAppRouter(AuthViewModel auth, AppDependencies dependencies) {
             final orderId = s.uri.queryParameters['order'] ?? '';
             final itemId = s.uri.queryParameters['item'];
             return ChangeNotifierProvider(
-              create: (_) => WriteReviewViewModel(orderId, itemId: itemId,
+              create: (_) => WriteReviewViewModel(orderId,
+                  itemId: itemId,
                   orders: OrderRepository(dependencies.api),
                   reviews: ReviewRepository(dependencies.api)),
               child: WriteReviewScreen(orderId: orderId),

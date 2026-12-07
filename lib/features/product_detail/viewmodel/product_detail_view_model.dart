@@ -29,8 +29,13 @@ class ProductDetailViewModel extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
     try {
-      _product = await _productsRepository.getProduct(productId);
-      final product = _product!;
+      final product = await _productsRepository.getProduct(productId);
+      if (product.isOutOfStock) {
+        _product = null;
+        _relatedProducts = [];
+        return;
+      }
+      _product = product;
       // /auth/me belum selalu membawa creatorId setelah refresh sesi. Endpoint
       // /artisans/mine adalah sumber identitas pemilik yang stabil untuk guard UI.
       try {
@@ -48,7 +53,7 @@ class ProductDetailViewModel extends ChangeNotifier {
       final related = results[1] as dynamic;
       _creator = artisans.artisans.where((item) => item.id == product.creatorId).firstOrNull;
       _relatedProducts = (related.items as List<ProductModel>)
-          .where((item) => item.id != product.id)
+          .where((item) => item.id != product.id && !item.isOutOfStock)
           .take(4)
           .toList();
     } catch (error) {

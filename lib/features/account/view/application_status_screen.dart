@@ -7,6 +7,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/secondary_button.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/app_image.dart';
 import '../../../data/models/creator_application_model.dart';
 import '../../auth/viewmodel/auth_view_model.dart';
 import '../viewmodel/application_status_view_model.dart';
@@ -48,24 +49,9 @@ class _ApplicationStatusScreenState extends State<ApplicationStatusScreen> {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: Image.network(
-                imageUrl,
+              child: AppImage(
+                url: imageUrl, width: double.infinity, height: 320,
                 fit: BoxFit.contain,
-                loadingBuilder: (_, child, progress) {
-                  if (progress == null) return child;
-                  return Container(
-                    height: 250,
-                    color: AppColors.surfaceAlt,
-                    child: const Center(child: CircularProgressIndicator()),
-                  );
-                },
-                errorBuilder: (_, __, ___) => Container(
-                  height: 250,
-                  color: AppColors.surfaceAlt,
-                  child: const Center(
-                    child: Icon(Icons.broken_image, size: 48, color: AppColors.muted),
-                  ),
-                ),
               ),
             ),
             IconButton(
@@ -170,32 +156,11 @@ class _ApplicationStatusScreenState extends State<ApplicationStatusScreen> {
                                   onTap: () => _showImagePreview(context, url),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(12),
-                                    child: Image.network(
-                                      url,
+                                    child: AppImage(
+                                      url: url,
                                       width: 80,
                                       height: 80,
                                       fit: BoxFit.cover,
-                                      loadingBuilder: (_, child, progress) {
-                                        if (progress == null) return child;
-                                        return Container(
-                                          width: 80,
-                                          height: 80,
-                                          color: AppColors.surfaceAlt,
-                                          child: const Center(
-                                            child: SizedBox(
-                                              width: 20,
-                                              height: 20,
-                                              child: CircularProgressIndicator(strokeWidth: 2),
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                      errorBuilder: (_, __, ___) => Container(
-                                        width: 80,
-                                        height: 80,
-                                        color: AppColors.surfaceAlt,
-                                        child: const Icon(Icons.broken_image, size: 24, color: AppColors.muted),
-                                      ),
                                     ),
                                   ),
                                 );

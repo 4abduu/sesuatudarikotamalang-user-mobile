@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
@@ -77,19 +78,7 @@ class _PhotoViewerScreenState extends State<_PhotoViewerScreen> {
                 maxScale: PhotoViewComputedScale.contained * 4.0,
                 heroAttributes: null,
                 errorBuilder: (context, error, stackTrace) {
-                  return const Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.broken_image_outlined, color: Colors.white54, size: 48),
-                        SizedBox(height: 8),
-                        Text(
-                          'Gagal memuat gambar',
-                          style: TextStyle(color: Colors.white70, fontSize: 13),
-                        ),
-                      ],
-                    ),
-                  );
+                  return const Center(child: SizedBox(width: 240, height: 240, child: AppImageFallback()));
                 },
               );
             },

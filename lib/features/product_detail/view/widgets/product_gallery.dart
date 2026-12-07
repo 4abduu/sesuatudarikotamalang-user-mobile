@@ -1,4 +1,4 @@
-import '../../../../core/widgets/art_image.dart';
+import '../../../../core/widgets/app_image.dart';
 import '../../../../core/widgets/photo_viewer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -112,25 +112,8 @@ class _ProductGalleryState extends State<ProductGallery> {
   }
 
   Widget _network(String url, {BoxFit fit = BoxFit.cover}) {
-    return Image.network(
-      url,
-      fit: fit,
-      width: double.infinity,
-      height: double.infinity,
-      errorBuilder: (_, __, ___) => Container(
-        color: AppColors.surfaceAlt,
-        alignment: Alignment.center,
-        child: Icon(Icons.broken_image_outlined, size: 40, color: AppColors.muted.withValues(alpha: 0.6)),
-      ),
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return Container(
-          color: AppColors.surfaceAlt,
-          alignment: Alignment.center,
-          child: const CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
-        );
-      },
-    );
+    return AppImage(url: url, kind: AppImageKind.product, seed: widget.seed,
+      fit: fit, width: double.infinity, height: double.infinity);
   }
 
   String? _getVariantBadge(String url) {
@@ -163,7 +146,8 @@ class _ProductGalleryState extends State<ProductGallery> {
             borderRadius: BorderRadius.circular(20),
             boxShadow: AppShadows.soft,
           ),
-          child: ArtImage(
+          child: AppImage(
+            kind: AppImageKind.product,
             seed: widget.seed,
             categoryId: null,
             label: '',

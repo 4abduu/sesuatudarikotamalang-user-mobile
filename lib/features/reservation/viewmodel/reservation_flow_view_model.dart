@@ -79,6 +79,11 @@ class ReservationFlowViewModel extends ChangeNotifier {
     try {
       final loaded = await _products.getProduct(productId);
       if (_disposed || id != _productRequestId) return;
+      if (loaded.isOutOfStock) {
+        _product = null;
+        _errorMessage = 'Produk ini sedang tidak tersedia.';
+        return;
+      }
       _variantProvider?.dispose();
       _product = loaded;
       try {

@@ -1,4 +1,5 @@
 import '../../../core/utils/product_grid.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -19,6 +20,24 @@ class CreatorProfileScreen extends StatefulWidget {
 }
 
 class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
+  final _searchController = TextEditingController();
+  Timer? _searchDebounce;
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 400), () {
+      if (mounted) setState(() => _searchQuery = value.trim().toLowerCase());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final profile = context.watch<CreatorProfileViewModel>();
@@ -26,7 +45,8 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
       return AppScaffold(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/kreator'),
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/kreator'),
         ),
         body: const Center(child: CircularProgressIndicator()),
       );
@@ -35,15 +55,27 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
     final creator = profile.creator;
     if (creator == null) {
       return AppScaffold(
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.canPop() ? context.pop() : context.go('/kreator')),
+        leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () =>
+                context.canPop() ? context.pop() : context.go('/kreator')),
         body: const Center(child: Text('Kreator tidak ditemukan')),
       );
     }
 
+    final creatorProducts = profile.products;
+    final visibleProducts = _searchQuery.isEmpty
+        ? creatorProducts
+        : creatorProducts
+            .where(
+                (product) => product.name.toLowerCase().contains(_searchQuery))
+            .toList();
+
     return AppScaffold(
       leading: IconButton(
         icon: const Icon(Icons.arrow_back),
-        onPressed: () => context.canPop() ? context.pop() : context.go('/kreator'),
+        onPressed: () =>
+            context.canPop() ? context.pop() : context.go('/kreator'),
       ),
       body: SingleChildScrollView(
         // px-4 pt-4 pb-6
@@ -57,7 +89,9 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
               isOfficial: creator.isOfficial,
             ),
             const SizedBox(height: 12),
-            Text(creator.name, style: AppTextStyles.h1.copyWith(height: 1.25), textAlign: TextAlign.center),
+            Text(creator.name,
+                style: AppTextStyles.h1.copyWith(height: 1.25),
+                textAlign: TextAlign.center),
             Text('@${creator.handle}', style: AppTextStyles.bodyMuted),
             const SizedBox(height: 8),
             Wrap(
@@ -67,7 +101,8 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
               children: [
                 RatingStars(value: creator.rating, size: 14, showValue: true),
                 const SizedBox(width: 8),
-                Text('sejak ${creator.joinedYear}', style: AppTextStyles.caption),
+                Text('sejak ${creator.joinedYear}',
+                    style: AppTextStyles.caption),
               ],
             ),
             const SizedBox(height: 12),
@@ -82,7 +117,9 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
                 boxShadow: AppShadows.soft,
               ),
               child: Text(
-                creator.bio.isNotEmpty ? creator.bio : 'Kreator resmi Kayutangan.',
+                creator.bio.isNotEmpty
+                    ? creator.bio
+                    : 'Kreator resmi Kayutangan.',
                 style: AppTextStyles.body.copyWith(height: 1.375),
                 textAlign: TextAlign.justify,
               ),
@@ -91,24 +128,51 @@ class _CreatorProfileScreenState extends State<CreatorProfileScreen> {
             const SizedBox(height: 24),
             Align(
               alignment: Alignment.centerLeft,
-              child: Text('Karya dari ${creator.name}', style: AppTextStyles.h2),
+              child:
+                  Text('Karya dari ${creator.name}', style: AppTextStyles.h2),
             ),
             const SizedBox(height: 12),
-            if (profile.products.isEmpty)
+            TextField(
+              controller: _searchController,
+              onChanged: _onSearchChanged,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: 'Cari karya kreator ini',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _searchController.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Hapus pencarian',
+                        onPressed: () {
+                          _searchDebounce?.cancel();
+                          _searchController.clear();
+                          setState(() => _searchQuery = '');
+                        },
+                        icon: const Icon(Icons.close),
+                      ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (creatorProducts.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 24),
                 child: Text('Belum ada karya yang ditampilkan'),
+              )
+            else if (visibleProducts.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Text('Karya tidak ditemukan.'),
               )
             else
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: productGridDelegate(context),
-                itemCount: profile.products.length,
+                itemCount: visibleProducts.length,
                 itemBuilder: (_, i) => ProductCard(
-                  product: profile.products[i],
+                  product: visibleProducts[i],
                   onTap: () => context.pushNamed('productDetail',
-                      pathParameters: {'id': profile.products[i].id}),
+                      pathParameters: {'id': visibleProducts[i].id}),
                 ),
               ),
           ],

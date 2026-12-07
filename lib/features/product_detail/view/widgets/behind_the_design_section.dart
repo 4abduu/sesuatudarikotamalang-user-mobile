@@ -3,6 +3,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/badge_chip.dart';
+import '../../../../core/widgets/app_image.dart';
 import '../../../../data/models/product_model.dart';
 
 class BehindTheDesignSection extends StatelessWidget {
@@ -59,7 +60,7 @@ class BehindTheDesignSection extends StatelessWidget {
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(16),
-                                  child: Image.network(imgUrl, fit: BoxFit.contain),
+                                  child: AppImage(url: imgUrl, fit: BoxFit.contain, width: double.infinity, height: 320, label: 'Foto proses pembuatan'),
                                 ),
                                 IconButton(
                                   icon: const Icon(Icons.close, color: Colors.white, size: 28),
@@ -72,17 +73,12 @@ class BehindTheDesignSection extends StatelessWidget {
                       },
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: Image.network(
-                          imgUrl,
+                        child: AppImage(
+                          url: imgUrl,
                           width: 80,
                           height: 80,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
-                            width: 80,
-                            height: 80,
-                            color: AppColors.surfaceAlt,
-                            child: const Icon(Icons.broken_image_outlined, size: 24, color: AppColors.muted),
-                          ),
+                          label: 'Foto proses pembuatan',
                         ),
                       ),
                     );

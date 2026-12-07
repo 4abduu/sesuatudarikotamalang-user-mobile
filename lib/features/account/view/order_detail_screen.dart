@@ -10,6 +10,7 @@ import '../../../core/utils/date_formatter.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/order_status_helper.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../core/widgets/app_image.dart';
 import '../../../core/widgets/secondary_button.dart';
 import '../viewmodel/order_detail_view_model.dart';
 import '../../../data/models/order_model.dart';
@@ -204,14 +205,11 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(10),
-                                  child: item.image == null
-                                      ? const SizedBox(width: 52, height: 52, child: Icon(Icons.image_outlined, color: AppColors.muted))
-                                      : Image.network(
-                                          item.image!,
+                                  child: AppImage(
+                                          url: item.image, kind: AppImageKind.product, seed: item.productId, label: item.productName,
                                           width: 52,
                                           height: 52,
                                           fit: BoxFit.cover,
-                                          errorBuilder: (_, __, ___) => const SizedBox(width: 52, height: 52, child: Icon(Icons.broken_image_outlined, color: AppColors.muted)),
                                         ),
                                 ),
                                 const SizedBox(width: 10),

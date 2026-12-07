@@ -6,6 +6,7 @@ import '../../../core/theme/app_shadows.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/app_image.dart';
 import '../../auth/viewmodel/auth_view_model.dart';
 import '../../../shared/app_scaffold.dart';
 
@@ -122,10 +123,7 @@ class _MyStoriesScreenState extends State<MyStoriesScreen> {
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 clipBehavior: Clip.antiAlias,
-                                child: p.images.isNotEmpty
-                                    ? Image.network(p.images.first, fit: BoxFit.cover,
-                                        errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined, color: AppColors.onPrimary))
-                                    : const Icon(Icons.brush, color: AppColors.onPrimary, size: 24),
+                                child: AppImage(url: p.images.firstOrNull, kind: AppImageKind.product, seed: p.id, label: p.name, categoryId: p.categoryId),
                               ),
                               const SizedBox(width: 12),
                               Expanded(

@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/image_helper.dart';
 import '../../../core/widgets/creator_avatar.dart';
+import '../../../core/widgets/app_image.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/secondary_button.dart';
 import '../../../data/models/creator_model.dart';
@@ -73,7 +74,7 @@ class _EditStoreProfileScreenState extends State<EditStoreProfileScreen> {
     if (_vm.newPhoto != null) {
       final provider = safeImageProvider(_vm.newPhoto!.path);
       if (provider != null) {
-        return ClipOval(child: Image(image: provider, width: size, height: size, fit: BoxFit.cover));
+        return ClipOval(child: AppImage(provider: provider, kind: AppImageKind.profile, label: _vm.nameForInitials, width: size, height: size));
       }
     }
     final shown = _vm.shownAvatar;

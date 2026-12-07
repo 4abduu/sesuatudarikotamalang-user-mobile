@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'dart:io';
-import 'dart:ui' as ui;
 import 'package:image_picker/image_picker.dart';
 import '../../../core/theme/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -19,6 +18,8 @@ import '../../auth/view/widgets/password_criteria_checklist.dart';
 import '../../../shared/app_scaffold.dart';
 import '../../../core/routing/route_names.dart';
 import '../../../core/widgets/photo_viewer.dart';
+import '../../../core/widgets/app_image.dart';
+import 'widgets/avatar_crop_screen.dart';
 
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
@@ -134,9 +135,11 @@ class _ProfileSectionState extends State<_ProfileSection> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
     }
     if (picked.accepted.isEmpty) return;
-    final cropped = await showDialog<XFile>(
-      context: context,
-      builder: (_) => _AvatarCropDialog(source: picked.accepted.first),
+    final cropped = await Navigator.of(context).push<XFile>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => AvatarCropScreen(source: picked.accepted.first),
+      ),
     );
     if (cropped == null || !mounted) return;
     setState(() => _isUploadingAvatar = true);
@@ -222,14 +225,8 @@ class _ProfileSectionState extends State<_ProfileSection> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            CircleAvatar(
-              radius: 40,
-              backgroundColor: AppColors.primary,
-              backgroundImage: imageProvider,
-              child: imageProvider == null
-                  ? const Icon(Icons.person_outline, color: AppColors.onPrimary, size: 32)
-                  : null,
-            ),
+            ClipOval(child: AppImage(provider: imageProvider, kind: AppImageKind.profile,
+              label: context.watch<AuthViewModel>().user?.name ?? '', width: 80, height: 80)),
             if (_isUploadingAvatar)
               const CircularProgressIndicator(color: Colors.white),
           ],
@@ -283,172 +280,6 @@ class _ProfileSectionState extends State<_ProfileSection> {
       ),
     ]));
   }
-}
-
-class _AvatarCropDialog extends StatefulWidget {
-  final XFile source;
-  const _AvatarCropDialog({required this.source});
-
-  @override
-  State<_AvatarCropDialog> createState() => _AvatarCropDialogState();
-}
-
-class _AvatarCropDialogState extends State<_AvatarCropDialog> {
-  ui.Image? _decoded;
-  double _zoom = 1;
-  Offset _offset = Offset.zero;
-  bool _busy = true;
-  static const double _viewport = 280;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    try {
-      final bytes = await widget.source.readAsBytes();
-      final codec = await ui.instantiateImageCodec(bytes);
-      final frame = await codec.getNextFrame();
-      if (!mounted) return;
-      setState(() {
-        _decoded = frame.image;
-        _busy = false;
-      });
-    } catch (_) {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<XFile?> _export() async {
-    final image = _decoded;
-    if (image == null) return null;
-    final renderedScale = _baseScale(image) * _zoom;
-    final renderedWidth = image.width * renderedScale;
-    final renderedHeight = image.height * renderedScale;
-    final topLeft = Offset(
-      (_viewport - renderedWidth) / 2 + _offset.dx,
-      (_viewport - renderedHeight) / 2 + _offset.dy,
-    );
-    final cropSize = _viewport / renderedScale;
-    final left = (-topLeft.dx / renderedScale).clamp(0.0, image.width - cropSize);
-    final top = (-topLeft.dy / renderedScale).clamp(0.0, image.height - cropSize);
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder);
-    canvas.drawImageRect(
-      image,
-      Rect.fromLTWH(left, top, cropSize, cropSize),
-      const Rect.fromLTWH(0, 0, 512, 512),
-      Paint()..filterQuality = FilterQuality.high,
-    );
-    final output = await recorder.endRecording().toImage(512, 512);
-    final data = await output.toByteData(format: ui.ImageByteFormat.png);
-    if (data == null) return null;
-    return XFile.fromData(data.buffer.asUint8List(), name: 'foto-profil.png', mimeType: 'image/png');
-  }
-
-  double _baseScale(ui.Image image) =>
-      _viewport / (image.width < image.height ? image.width.toDouble() : image.height.toDouble());
-
-  Offset _clampOffset(Offset value, ui.Image image, double zoom) {
-    final scale = _baseScale(image) * zoom;
-    final maxX = ((image.width * scale) - _viewport) / 2;
-    final maxY = ((image.height * scale) - _viewport) / 2;
-    return Offset(
-      value.dx.clamp(-maxX, maxX).toDouble(),
-      value.dy.clamp(-maxY, maxY).toDouble(),
-    );
-  }
-
-  @override
-  void dispose() {
-    _decoded?.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final image = _decoded;
-    return AlertDialog(
-      title: const Text('Atur foto profil'),
-      content: SizedBox(
-        width: _viewport,
-        child: _busy
-            ? const SizedBox(height: _viewport, child: Center(child: CircularProgressIndicator()))
-            : image == null
-                ? const SizedBox(height: 80, child: Center(child: Text('Foto tidak dapat dibaca.')))
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: _viewport, maxHeight: _viewport),
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: ClipOval(
-                            child: ColoredBox(
-                              color: Colors.black,
-                              child: GestureDetector(
-                                onPanUpdate: (details) => setState(() => _offset = _clampOffset(_offset + details.delta, image, _zoom)),
-                                child: CustomPaint(
-                                  size: const Size.square(_viewport),
-                                  painter: _AvatarCropPainter(image, _baseScale(image) * _zoom, _offset, _viewport),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Row(children: [
-                        const Icon(Icons.zoom_out, size: 18),
-                        Expanded(child: Slider(value: _zoom, min: 1, max: 3, onChanged: (v) => setState(() { _zoom = v; _offset = _clampOffset(_offset, image, v); }))),
-                        const Icon(Icons.zoom_in, size: 18),
-                      ]),
-                      const Text('Geser foto dan atur zoom di dalam bingkai.', style: TextStyle(fontSize: 12)),
-                    ],
-                  ),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
-        FilledButton(
-          onPressed: image == null ? null : () async {
-            final result = await _export();
-            if (context.mounted) Navigator.pop(context, result);
-          },
-          child: const Text('Pakai Foto'),
-        ),
-      ],
-    );
-  }
-}
-
-class _AvatarCropPainter extends CustomPainter {
-  final ui.Image image;
-  final double scale;
-  final Offset offset;
-  final double viewport;
-
-  const _AvatarCropPainter(this.image, this.scale, this.offset, this.viewport);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rendered = Size(image.width * scale, image.height * scale);
-    final topLeft = Offset(
-      (viewport - rendered.width) / 2 + offset.dx,
-      (viewport - rendered.height) / 2 + offset.dy,
-    );
-    canvas.drawImageRect(
-      image,
-      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-      Rect.fromLTWH(topLeft.dx, topLeft.dy, rendered.width, rendered.height),
-      Paint()..filterQuality = FilterQuality.high,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _AvatarCropPainter oldDelegate) =>
-      oldDelegate.image != image || oldDelegate.scale != scale || oldDelegate.offset != offset;
 }
 
 class _ChangeEmailOtpSection extends StatefulWidget {

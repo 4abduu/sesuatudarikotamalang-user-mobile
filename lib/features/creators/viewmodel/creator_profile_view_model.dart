@@ -14,7 +14,10 @@ class CreatorProfileViewModel extends ChangeNotifier {
   String? _errorMessage;
 
   CreatorModel? get creator => _creator;
-  List<ProductModel> get products => _products;
+  List<ProductModel> get products => [
+        ..._products.where((product) => !product.isOutOfStock),
+        ..._products.where((product) => product.isOutOfStock),
+      ];
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 

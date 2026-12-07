@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../utils/image_helper.dart';
 import 'photo_viewer.dart';
+import 'app_image.dart';
 
 export '../../data/models/photo_item.dart';
 export '../viewmodel/photo_editor_view_model.dart' show PhotoEditorViewModel;
@@ -237,36 +238,18 @@ class _PhotoEditorState extends State<PhotoEditor> {
     if (item.file != null) {
       final provider = safeImageProvider(item.file!.path);
       if (provider != null) {
-        return Image(
-            image: provider,
+        return AppImage(
+            provider: provider,
             fit: BoxFit.cover,
             width: double.infinity,
             height: double.infinity);
       }
     }
-    return Image.network(
-      item.url ?? '',
+    return AppImage(
+      url: item.url,
       fit: BoxFit.cover,
       width: double.infinity,
       height: double.infinity,
-      errorBuilder: (_, __, ___) => Container(
-        color: AppColors.surfaceAlt,
-        alignment: Alignment.center,
-        child: const Icon(Icons.broken_image_outlined, color: AppColors.muted),
-      ),
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return Container(
-          color: AppColors.surfaceAlt,
-          alignment: Alignment.center,
-          child: const SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(
-                strokeWidth: 2, color: AppColors.primary),
-          ),
-        );
-      },
     );
   }
 

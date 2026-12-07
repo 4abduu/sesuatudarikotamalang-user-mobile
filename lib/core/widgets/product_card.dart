@@ -5,7 +5,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_shadows.dart';
 import '../../data/models/product_model.dart';
 import '../../features/catalog/viewmodel/app_config_view_model.dart';
-import 'art_image.dart';
+import 'app_image.dart';
 import 'badge_chip.dart';
 import '../utils/currency_formatter.dart';
 
@@ -39,33 +39,8 @@ class ProductCard extends StatelessWidget {
           Expanded(
             child: Stack(children: [
               Positioned.fill(
-                child: product.images.isNotEmpty
-                    ? Image.network(
-                        product.images.first,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => ArtImage(
-                          seed: product.id,
-                          categoryId: product.categoryId,
-                          label: product.name,
-                        ),
-                        loadingBuilder: (context, child, progress) {
-                          if (progress == null) return child;
-                          return Container(
-                            color: AppColors.surfaceAlt,
-                            alignment: Alignment.center,
-                            child: const SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary),
-                            ),
-                          );
-                        },
-                      )
-                    : ArtImage(
-                        seed: product.id,
-                        categoryId: product.categoryId,
-                        label: product.name,
-                      ),
+                child: AppImage(url: product.images.firstOrNull, kind: AppImageKind.product,
+                  seed: product.id, categoryId: product.categoryId, label: product.name),
               ),
               if (product.badge != BadgeType.none)
                 Positioned(top: 8, left: 8, child: BadgeChip(badge: product.badge, compact: true)),

@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shadows.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/app_image.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/order_status_helper.dart';
@@ -150,14 +151,12 @@ class _AccountOrdersScreenState extends State<AccountOrdersScreen> {
                                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(10),
-                                    child: o.primaryImage == null
-                                        ? const SizedBox(width: 52, height: 52, child: Icon(Icons.image_outlined, color: AppColors.muted))
-                                        : Image.network(
-                                            o.primaryImage!,
+                                    child: AppImage(
+                                            url: o.primaryImage,
+                                            kind: AppImageKind.product, seed: o.productId, label: o.productName,
                                             width: 52,
                                             height: 52,
                                             fit: BoxFit.cover,
-                                            errorBuilder: (_, __, ___) => const SizedBox(width: 52, height: 52, child: Icon(Icons.broken_image_outlined, color: AppColors.muted)),
                                           ),
                                   ),
                                   const SizedBox(width: 10),

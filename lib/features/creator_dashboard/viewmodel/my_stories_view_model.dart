@@ -22,7 +22,9 @@ class MyStoriesViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       final products = await _repository.getMine();
-      if (!_disposed && id == _requestId) _products = products;
+      if (!_disposed && id == _requestId) {
+        _products = products.where((product) => !product.isOutOfStock).toList();
+      }
     } catch (e) {
       if (!_disposed && id == _requestId) _errorMessage = e.toString();
     } finally {

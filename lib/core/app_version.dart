@@ -5,6 +5,6 @@ class AppVersion {
   // builds with --dart-define=APP_VERSION=x.y.z.
   static const current = String.fromEnvironment(
     'APP_VERSION',
-    defaultValue: '1.1.0',
+    defaultValue: '1.2.0',
   );
 }

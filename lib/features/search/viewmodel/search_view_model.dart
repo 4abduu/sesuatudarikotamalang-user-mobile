@@ -21,7 +21,8 @@ class SearchViewModel extends ChangeNotifier {
   int _totalProducts = 0;
   bool _hasMore = false;
 
-  List<ProductModel> get products => _products;
+  List<ProductModel> get products =>
+      _products.where((product) => !product.isOutOfStock).toList();
   List<CreatorModel> get creators => _creators;
   bool get isLoading => _isLoading;
   bool get isLoadingMore => _isLoadingMore;

@@ -67,7 +67,8 @@ class ProductModel {
 
   /// Menggunakan effectiveStock dari backend (stok mentah dikurangi order aktif)
   int get totalStock => variants.fold(0, (s, v) => s + (v.effectiveStock >= 0 ? v.effectiveStock : v.stock));
-  bool get isOutOfStock => totalStock <= 0;
+  /// Public API products always include a default variant when they have no options.
+  bool get isOutOfStock => variants.isNotEmpty && totalStock <= 0;
   bool get hasVariants => variantOptions.isNotEmpty;
   bool get hasStory => story != null;
 
