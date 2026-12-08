@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_shadows.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../core/utils/date_formatter.dart';
 import '../../../core/widgets/secondary_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/app_image.dart';
@@ -136,7 +137,7 @@ class _ApplicationStatusScreenState extends State<ApplicationStatusScreen> {
                               const SizedBox(height: 8),
                               Text(app.description, style: AppTextStyles.body.copyWith(height: 1.375)),
                               const SizedBox(height: 8),
-                              Text('Diajukan: ${app.submittedAt}', style: AppTextStyles.caption),
+                              Text('Diajukan: ${formatDateTimeWib(app.submittedAt)}', style: AppTextStyles.caption),
                             ],
                           ),
                         ),
