@@ -538,6 +538,9 @@ class _ChangePasswordSectionState extends State<_ChangePasswordSection> {
   final _new = TextEditingController();
   final _confirm = TextEditingController();
   bool _isLoading = false;
+  bool _obscureOld = true;
+  bool _obscureNew = true;
+  bool _obscureConfirm = true;
 
   @override
   void dispose() { _old.dispose(); _new.dispose(); _confirm.dispose(); super.dispose(); }
@@ -581,13 +584,13 @@ class _ChangePasswordSectionState extends State<_ChangePasswordSection> {
   @override
   Widget build(BuildContext context) {
     return _SectionCard(child: Column(children: [
-      _labeledField('Password lama', TextField(controller: _old, obscureText: true, enabled: !_isLoading, style: AppTextStyles.body, decoration: _fieldDecoration('••••••••'))),
+      _labeledField('Password lama', TextField(controller: _old, obscureText: _obscureOld, enabled: !_isLoading, style: AppTextStyles.body, decoration: _fieldDecoration('••••••••').copyWith(suffixIcon: IconButton(icon: Icon(_obscureOld ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 18), onPressed: () => setState(() => _obscureOld = !_obscureOld))))),
       const SizedBox(height: 12),
-      _labeledField('Password baru', TextField(controller: _new, obscureText: true, enabled: !_isLoading, onChanged: (_) => setState(() {}), style: AppTextStyles.body, decoration: _fieldDecoration('••••••••'))),
+      _labeledField('Password baru', TextField(controller: _new, obscureText: _obscureNew, enabled: !_isLoading, onChanged: (_) => setState(() {}), style: AppTextStyles.body, decoration: _fieldDecoration('••••••••').copyWith(suffixIcon: IconButton(icon: Icon(_obscureNew ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 18), onPressed: () => setState(() => _obscureNew = !_obscureNew))))),
       const SizedBox(height: 12),
       Align(alignment: Alignment.centerLeft, child: PasswordCriteriaChecklist(password: _new.text)),
       const SizedBox(height: 12),
-      _labeledField('Konfirmasi password', TextField(controller: _confirm, obscureText: true, enabled: !_isLoading, style: AppTextStyles.body, decoration: _fieldDecoration('••••••••'))),
+      _labeledField('Konfirmasi password', TextField(controller: _confirm, obscureText: _obscureConfirm, enabled: !_isLoading, style: AppTextStyles.body, decoration: _fieldDecoration('••••••••').copyWith(suffixIcon: IconButton(icon: Icon(_obscureConfirm ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 18), onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm))))),
       const SizedBox(height: 12),
       PrimaryButton(
         label: 'Simpan Password Baru',

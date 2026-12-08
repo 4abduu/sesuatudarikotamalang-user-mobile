@@ -203,7 +203,6 @@ class _ApplicationStatusScreenState extends State<ApplicationStatusScreen> {
                             decoration: BoxDecoration(
                               color: AppColors.background,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.moss.withValues(alpha: 0.35)),
                             ),
                             child: Center(
                               child: Column(
