@@ -44,26 +44,13 @@ class ProductActionButtons extends StatelessWidget {
       );
       if (proceed != true || !context.mounted) return;
     }
-    final uri = Uri.tryParse(link.url);
+    final uri = Uri.tryParse(link.url.trim());
     var opened = false;
     if (uri != null) {
-      // TikTok Shop perlu dicoba dengan skema aplikasi agar tidak jatuh ke
-      // browser/WebView internal ketika aplikasi TikTok tersedia.
-      if (link.platform == OlshopPlatform.tiktokshop) {
-        final rawUrl = link.url.trim();
-        final tiktokScheme = Uri.tryParse(rawUrl.replaceFirst(RegExp(r'^https?:\/\/'), 'tiktok://'));
-        if (tiktokScheme != null) {
-          try {
-            opened = await launchUrl(tiktokScheme, mode: LaunchMode.externalNonBrowserApplication);
-          } catch (_) {}
-        }
-      }
-      if (!opened) {
-        try {
-          opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-        } catch (_) {
-          opened = false;
-        }
+      try {
+        opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } catch (_) {
+        opened = false;
       }
     }
     if (!opened && context.mounted) {
