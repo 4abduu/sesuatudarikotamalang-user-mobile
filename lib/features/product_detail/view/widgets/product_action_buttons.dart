@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -28,6 +30,22 @@ class ProductActionButtons extends StatelessWidget {
   final List<OlshopLink> olshopLinks;
   const ProductActionButtons({super.key, required this.productId, required this.productName, this.creatorId = '', this.isOwnProduct = false, this.olshopLinks = const []});
 
+  static const _externalLauncher = MethodChannel('com.example.user_mobile/external_launcher');
+
+  Future<bool> _launchExternal(Uri uri) async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        final ok = await _externalLauncher.invokeMethod<bool>('openUrl', {'url': uri.toString()});
+        if (ok == true) return true;
+      } catch (_) {}
+    }
+    try {
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> _openLink(BuildContext context, OlshopLink link) async {
     final label = link.platform.label;
     if (link.isStoreFallback) {
@@ -47,11 +65,7 @@ class ProductActionButtons extends StatelessWidget {
     final uri = Uri.tryParse(link.url.trim());
     var opened = false;
     if (uri != null) {
-      try {
-        opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      } catch (_) {
-        opened = false;
-      }
+      opened = await _launchExternal(uri);
     }
     if (!opened && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Tidak bisa membuka $label')));
